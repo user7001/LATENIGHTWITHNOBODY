@@ -1,28 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COOPER’S STORY — LATE NIGHT WITH NOBODY</title><style>*{box-sizing:border-box}html{background:#05090c;color:#effffb;color-scheme:dark}body{margin:0;font-family:Arial,Helvetica,sans-serif}.backdrop{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.veil{position:fixed;inset:0;background:rgba(0,0,0,.62);pointer-events:none}main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:48px 24px;text-align:center}article{width:min(100%,480px)}h1{font-weight:500;font-size:12px;letter-spacing:.38em;margin:0 0 36px}p{font-size:clamp(10px,.95vw,12px);line-height:1.7;margin:0 0 1.3em;font-weight:400}a{display:inline-block;border:0.7px solid #effffb;border-radius:1.4px;padding:3.5px 6.3px;color:inherit;text-decoration:none;font-size:7px;font-weight:500;letter-spacing:.05em}nav{margin-top:28px}a:focus-visible{outline:2px solid #00ccee}*{text-shadow:none}@media(prefers-reduced-motion:reduce){.backdrop{display:none}}article{text-align:left;text-transform:uppercase}article p{text-align:left;text-transform:uppercase}.backdrop{z-index:0}.veil{z-index:1}main{z-index:2}
-.backdrop-fill {
-  filter: blur(24px);
-  opacity: .55;
-  transform: scale(1.08);
-}
-.backdrop-main {
-  object-fit: contain;
-}
-</style><link rel="icon" type="image/png" href="favicon.png"></head><body><video class="backdrop backdrop-fill" muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="story-background.mov?v=2"><source src="CB84F9D2-0B5C-42C7-9331-B03A2B8E94BC.mov"></video><video class="backdrop backdrop-main" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="story-background.mov?v=2"><source src="CB84F9D2-0B5C-42C7-9331-B03A2B8E94BC.mov"></video><div class="veil"></div><main><article><h1>COOPER’S STORY</h1><p>Almost every night, 28-year-old Cooper Calhoun hosts a late-night talk show from his Los Angeles apartment for a massive audience of 11 people.</p><p>When he sneaks into an industry mixer as one of the servers, he encounters an intrigued Hollywood producer who reluctantly gives him an opportunity that could make his lifelong dream his actual life.</p><p>He quickly becomes even more consumed with the endless pursuit of becoming somebody. It begins to rapidly shred the most important relationships in his life to pieces. And he can’t stop himself.</p><p>LATE NIGHT WITH NOBODY is a film about ambition, friendship, the pursuit of significance and achievement, and the precious people we lose sight of, all for “the dream”.</p></article><nav><a href="./">BACK</a></nav></main><script>
-const video = document.querySelector('.backdrop-main');
-const fill = document.querySelector('.backdrop-fill');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  video.pause();
-} else {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COOPER’S STORY — LATE NIGHT WITH NOBODY</title><style>*{box-sizing:border-box}html{background:#05090c;color:#effffb;color-scheme:dark}body{margin:0;font-family:Arial,Helvetica,sans-serif}.backdrop{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.veil{position:fixed;inset:0;background:rgba(0,0,0,.62);pointer-events:none}main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:48px 24px;text-align:center}article{width:min(100%,480px)}h1{font-weight:500;font-size:12px;letter-spacing:.38em;margin:0 0 36px}p{font-size:clamp(10px,.95vw,12px);line-height:1.7;margin:0 0 1.3em;font-weight:400}a{display:inline-block;border:0.7px solid #effffb;border-radius:1.4px;padding:3.5px 6.3px;color:inherit;text-decoration:none;font-size:7px;font-weight:500;letter-spacing:.05em}nav{margin-top:28px}a:focus-visible{outline:2px solid #00ccee}*{text-shadow:none}@media(prefers-reduced-motion:reduce){.backdrop{display:none}}article{text-align:left;text-transform:uppercase}article p{text-align:left;text-transform:uppercase}.backdrop{z-index:0}.veil{z-index:1}main{z-index:2}</style><link rel="icon" type="image/png" href="favicon.png"></head><body><video class="backdrop" muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="LNWN%20WEBSITE%20BG%20VIDEO%20v1.mp4" type="video/mp4"></video><div class="veil"></div><main><article><h1>COOPER’S STORY</h1><p>Almost every night, 28-year-old Cooper Calhoun hosts a late-night talk show from his Los Angeles apartment for a massive audience of 11 people.</p><p>When he sneaks into an industry mixer as one of the servers, he encounters an intrigued Hollywood producer who reluctantly gives him an opportunity that could make his lifelong dream his actual life.</p><p>He quickly becomes even more consumed with the endless pursuit of becoming somebody. It begins to rapidly shred the most important relationships in his life to pieces. And he can’t stop himself.</p><p>LATE NIGHT WITH NOBODY is a film about ambition, friendship, the pursuit of significance and achievement, and the precious people we lose sight of, all for “the dream”.</p></article><nav><a href="./">BACK</a></nav></main><script>
+const video = document.querySelector('.backdrop');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const play = () => video.play().catch(() => {});
   video.addEventListener('canplay', play, { once: true });
   document.addEventListener('pointerdown', play, { once: true });
-  video.addEventListener('playing', () => fill.play().catch(() => {}));
-  video.addEventListener('pause', () => fill.pause());
-  video.addEventListener('timeupdate', () => {
-    if (fill.readyState && Math.abs(fill.currentTime - video.currentTime) > .25) {
-      fill.currentTime = video.currentTime;
-    }
-  });
   play();
 }
 </script></body></html>
