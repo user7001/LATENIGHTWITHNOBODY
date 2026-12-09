@@ -36,7 +36,39 @@ main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:7
 
 .clock abbr { text-decoration: none; }
 
-</style><link rel="icon" type="image/png" href="favicon.png"></head><body><main><img class="poster" src="NEW%20STAGE%20LNWN%20POSTER%20V5.png" alt="Late Night with Nobody — starring Seth Zane, Isaac Lee and Maia Kai, from Obviously Pictures and Irvin Film Studios"><div class="player"><a id="play" href="https://youtu.be/FxQPURUGOTE?si=SnkRRKnLqYgiZMPL" aria-label="Play the Late Night with Nobody trailer">CLICK TO PLAY</a></div><div class="clock" role="timer" aria-label="Countdown to February 7, 2027 at midnight Eastern"><span><b>00</b>DAYS</span><span><b>00</b>HOURS</span><span><b>00</b>MINUTES</span><span><b>00</b>SECONDS</span><span><b>000</b><abbr title="Milliseconds">MS</abbr></span></div></main><nav class="stills-nav" aria-label="Film information">
+
+.launch-alert {
+  width: 100%;
+  padding: 4px 20px 24px;
+  text-align: center;
+}
+.launch-alert-link {
+  display: inline-block;
+  padding: 5px 0;
+  color: #effffb;
+  font: 400 8px/1.8 Arial, Helvetica, sans-serif;
+  letter-spacing: .26em;
+  text-decoration: none;
+}
+.launch-alert-link:hover,
+.launch-alert-link:focus-visible {
+  color: #09d5fe;
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .launch-alert {
+    padding: 10px 16px 0;
+  }
+  .launch-alert-link {
+    letter-spacing: .18em;
+  }
+}
+</style><link rel="icon" type="image/png" href="favicon.png"></head><body><main><img class="poster" src="NEW%20STAGE%20LNWN%20POSTER%20V5.png" alt="Late Night with Nobody — starring Seth Zane, Isaac Lee and Maia Kai, from Obviously Pictures and Irvin Film Studios"><div class="player"><a id="play" href="https://youtu.be/FxQPURUGOTE?si=SnkRRKnLqYgiZMPL" aria-label="Play the Late Night with Nobody trailer">CLICK TO PLAY</a></div><div class="clock" role="timer" aria-label="Countdown to February 7, 2027 at midnight Eastern"><span><b>00</b>DAYS</span><span><b>00</b>HOURS</span><span><b>00</b>MINUTES</span><span><b>00</b>SECONDS</span><span><b>000</b><abbr title="Milliseconds">MS</abbr></span></div></main>
+<div class="launch-alert">
+  <a class="launch-alert-link" href="mailto:itsisaaclee@gmail.com?subject=Late%20Night%20with%20Nobody%20streaming%20alert&amp;body=Hi%20Isaac%2C%0D%0A%0D%0APlease%20email%20me%20when%20Late%20Night%20with%20Nobody%20is%20available%20to%20stream.%0D%0A%0D%0AThanks!" aria-describedby="signup-instructions" title="Opens a prefilled email to request a launch alert">CLICK HERE TO GET A NOTIFICATION ON YOUR PHONE FROM ISAAC LEE WHEN THE FILM IS LAUNCHED FOR STREAMING</a>
+  <span id="signup-instructions" hidden>Send the prefilled email to request a launch alert.</span>
+</div>
+<nav class="stills-nav" aria-label="Film information">
   <a href="story.html">WHO IS COOPER?</a>
   <a href="notify.html">YOU'RE GONNA WANNA CLICK THIS</a>
   <a href="cast-and-crew.html">CAST &amp; CREW</a>

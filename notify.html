@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>STREAMING ALERT — LATE NIGHT WITH NOBODY</title>
+  <title>A NOTE FROM THE DIRECTOR — LATE NIGHT WITH NOBODY</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("IBMPlexMono-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-display: swap;
+    }
     * { box-sizing: border-box; }
     html { background: #05090c; color: #effffb; }
     body {
@@ -15,51 +21,35 @@
       place-items: center;
       margin: 0;
       padding: 32px 20px;
-      font-family: Arial, Helvetica, sans-serif;
+      font: 600 11px/1.75 "IBM Plex Mono", monospace;
       text-align: center;
     }
-    main { width: min(100%, 380px); }
-    img {
-      display: block;
-      width: min(180px, 100%);
-      height: auto;
-      margin: 0 auto 24px;
-    }
-    a, summary {
-      display: inline-block;
-      border: 1px solid #effffb;
-      padding: 10px 14px;
-      color: inherit;
-      font-size: 10px;
-      line-height: 1.55;
-      letter-spacing: .08em;
-      text-decoration: none;
-    }
-    a:hover, summary:hover { color: #09d5fe; border-color: currentColor; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid #09d5fe; outline-offset: 3px; }
-    p { margin: 12px 0 0; font-size: 10px; line-height: 1.5; }
-      .remix { margin: 0 0 20px; }
-    .remix summary { cursor: pointer; list-style: none; overflow-wrap: anywhere; }
-    .remix summary::-webkit-details-marker { display: none; }
-    .remix audio { display: block; width: 100%; margin: 12px auto 0; }
+    main { width: min(100%, 440px); }
+    img { display: block; width: min(180px, 100%); height: auto; margin: 0 auto 24px; }
+    p { margin: 0; }
+    button, a { color: #09d5fe; text-decoration: underline; }
+    button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    audio { display: block; width: min(100%, 320px); margin: 18px auto 8px; }
   </style>
 </head>
 <body>
   <main>
     <img src="launch-notification.webp" width="400" height="343" alt="A close-up portrait">
-    <details class="remix">
-      <summary>FOR KICKS: BOUND 2_LNWN-REMIX-FINAL_v5.mp3</summary>
-      <audio controls preload="none" src="BOUND%202_LNWN_REMIX_FINAL_v5.mp3" aria-label="Bound 2 Late Night with Nobody remix">
-        <a href="BOUND%202_LNWN_REMIX_FINAL_v5.mp3">OPEN THE MP3</a>
-      </audio>
-    </details>
-    <a href="mailto:itsisaaclee@gmail.com?subject=Late%20Night%20with%20Nobody%20streaming%20alert&amp;body=Hi%20Isaac%2C%0D%0A%0D%0APlease%20email%20me%20when%20Late%20Night%20with%20Nobody%20is%20available%20to%20stream.%0D%0A%0D%0AThanks!" aria-describedby="signup-instructions">CLICK HERE TO GET A NOTIFICATION ON YOUR PHONE FROM ISAAC LEE WHEN THE FILM IS LAUNCHED FOR STREAMING</a>
-    <p id="signup-instructions">Send the prefilled email to request a launch alert.</p>
+    <p>A NOTE FROM THE DIRECTOR: HEY . FOR KICKS U CAN STREAM OR DOWNLOAD MY LIL EPIC REMIX OF KANYES BOUND 2.. CLICK <button type="button" aria-controls="remix-player" aria-expanded="false">HERE</button> ! :)</p>
+    <div id="remix-player" hidden>
+      <audio controls preload="none" src="BOUND%202_LNWN_REMIX_FINAL_v5.mp3" aria-label="Bound 2 Late Night with Nobody remix"></audio>
+      <a href="BOUND%202_LNWN_REMIX_FINAL_v5.mp3" download>DOWNLOAD MP3</a>
+    </div>
   </main>
   <script>
-    const remix = document.querySelector('.remix');
-    remix.addEventListener('toggle', () => {
-      if (!remix.open) remix.querySelector('audio').pause();
+    const button = document.querySelector('[aria-controls="remix-player"]');
+    const player = document.getElementById('remix-player');
+    button.addEventListener('click', () => {
+      const opening = player.hidden;
+      player.hidden = !opening;
+      button.setAttribute('aria-expanded', String(opening));
+      if (!opening) player.querySelector('audio').pause();
     });
   </script>
 </body>
