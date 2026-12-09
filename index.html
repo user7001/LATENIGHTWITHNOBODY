@@ -1,29 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LATE NIGHT WITH NOBODY</title><style>@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 *{box-sizing:border-box}html{background:#05090c;color-scheme:dark}body{margin:0;color:#effffb;font-family:Arial,Helvetica,sans-serif}main{position:relative;width:100%;margin:auto;container-type:inline-size;text-align:center}.poster{display:block;width:100%;height:auto}.player{position:absolute;left:13%;width:74%;top:21%;aspect-ratio:16/9;display:grid;place-items:center}.player a{display:grid;place-items:center;width:100%;height:100%;color:white;text-decoration:none;font-size:clamp(13px,1.5cqw,22px);letter-spacing:.2em;font-weight:400;text-shadow:none;cursor:pointer}.player a:focus-visible{outline:2px solid #00ccee}.player.playing{background:#000;overflow:hidden}.player iframe{width:100%;height:100%;border:0}.clock{position:absolute;top:77%;left:12%;width:76%;display:grid;grid-template-columns:repeat(4,1fr);gap:1%;text-shadow:none}.clock span{font-size:clamp(8px,1.6cqw,14px);letter-spacing:.12em;color:#effffb}.clock b{display:block;font-size:clamp(23px,6cqw,51px);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-bottom:.25em}
-.clock{font-family:"Druk Wide","Druk Wide Web","Archivo Black",Arial,sans-serif}.clock b{font-weight:900;transform:scaleX(1.16);letter-spacing:.015em}.clock span{font-weight:700}*{text-shadow:none!important}</style></head><body><main><img class="poster" src="NEW%20STAGE%20LNWN%20POSTER%20V2.png" alt="Late Night with Nobody — starring Seth Zane, Isaac Lee and Maia Kai, from Obviously Pictures and Irvin Film Studios"><div class="player"><a id="play" href="https://www.youtube.com/watch?v=lK-WM6hLvLs" aria-label="Play the Late Night with Nobody trailer">CLICK TO PLAY</a></div><div class="clock" role="timer" aria-label="Countdown to January 7, 2027 at midnight Eastern"><span><b>00</b>DAYS</span><span><b>00</b>HOURS</span><span><b>00</b>MINUTES</span><span><b>00</b>SECONDS</span></div><audio id="background-audio" src="background.mp3" preload="auto" loop></audio></main><script>
-const backgroundAudio = document.getElementById('background-audio');
-let trailerStarted = false;
-function startBackground() {
-  if (trailerStarted) return;
-  backgroundAudio.play().then(() => {
-    if (trailerStarted) backgroundAudio.pause();
-    else unarm();
-  }).catch(() => {});
-}
-// Browsers block sound until the visitor interacts, so retry on the first tap/click/key (except the trailer itself)
-function onGesture(e) {
-  if (e.target.closest && e.target.closest('#play')) return;
-  startBackground();
-}
-const gestures = ['pointerdown', 'keydown', 'touchend'];
-function unarm() { gestures.forEach(g => document.removeEventListener(g, onGesture, true)); }
-gestures.forEach(g => document.addEventListener(g, onGesture, true));
-backgroundAudio.addEventListener('canplay', startBackground, {once:true});
-startBackground();
+.clock{font-family:"Druk Wide","Druk Wide Web","Archivo Black",Arial,sans-serif}.clock b{font-weight:900;transform:scaleX(1.16);letter-spacing:.015em}.clock span{font-weight:700}*{text-shadow:none!important}</style></head><body><main><img class="poster" src="NEW%20STAGE%20LNWN%20POSTER%20V2.png" alt="Late Night with Nobody — starring Seth Zane, Isaac Lee and Maia Kai, from Obviously Pictures and Irvin Film Studios"><div class="player"><a id="play" href="https://www.youtube.com/watch?v=lK-WM6hLvLs" aria-label="Play the Late Night with Nobody trailer">CLICK TO PLAY</a></div><div class="clock" role="timer" aria-label="Countdown to January 7, 2027 at midnight Eastern"><span><b>00</b>DAYS</span><span><b>00</b>HOURS</span><span><b>00</b>MINUTES</span><span><b>00</b>SECONDS</span></div></main><script>
 document.getElementById('play').addEventListener('click', function(event) {
-  trailerStarted = true;
-  backgroundAudio.pause();
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const player = document.createElement('iframe');
