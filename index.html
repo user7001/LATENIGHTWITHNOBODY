@@ -10,6 +10,18 @@ main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:7
     reading-flow: flex-visual;
   }
 
+  .clock {
+    width: min(88%, 720px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 3cqw, 36px);
+    padding: clamp(24px, 4cqw, 48px) 0;
+  }
+
+  .clock b {
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
   .stills-nav {
     order: -1;
     padding: 8px 0;
