@@ -25,7 +25,7 @@
       height: auto;
       margin: 0 auto 24px;
     }
-    a {
+    a, summary {
       display: inline-block;
       border: 1px solid #effffb;
       padding: 10px 14px;
@@ -35,16 +35,32 @@
       letter-spacing: .08em;
       text-decoration: none;
     }
-    a:hover { color: #09d5fe; border-color: currentColor; }
-    a:focus-visible { outline: 2px solid #09d5fe; outline-offset: 3px; }
+    a:hover, summary:hover { color: #09d5fe; border-color: currentColor; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #09d5fe; outline-offset: 3px; }
     p { margin: 12px 0 0; font-size: 10px; line-height: 1.5; }
+      .remix { margin: 0 0 20px; }
+    .remix summary { cursor: pointer; list-style: none; overflow-wrap: anywhere; }
+    .remix summary::-webkit-details-marker { display: none; }
+    .remix audio { display: block; width: 100%; margin: 12px auto 0; }
   </style>
 </head>
 <body>
   <main>
     <img src="launch-notification.webp" width="400" height="343" alt="A close-up portrait">
+    <details class="remix">
+      <summary>FOR KICKS: BOUND 2_LNWN-REMIX-FINAL_v5.mp3</summary>
+      <audio controls preload="none" src="BOUND%202_LNWN_REMIX_FINAL_v5.mp3" aria-label="Bound 2 Late Night with Nobody remix">
+        <a href="BOUND%202_LNWN_REMIX_FINAL_v5.mp3">OPEN THE MP3</a>
+      </audio>
+    </details>
     <a href="mailto:itsisaaclee@gmail.com?subject=Late%20Night%20with%20Nobody%20streaming%20alert&amp;body=Hi%20Isaac%2C%0D%0A%0D%0APlease%20email%20me%20when%20Late%20Night%20with%20Nobody%20is%20available%20to%20stream.%0D%0A%0D%0AThanks!" aria-describedby="signup-instructions">CLICK HERE TO GET A NOTIFICATION ON YOUR PHONE FROM ISAAC LEE WHEN THE FILM IS LAUNCHED FOR STREAMING</a>
     <p id="signup-instructions">Send the prefilled email to request a launch alert.</p>
   </main>
+  <script>
+    const remix = document.querySelector('.remix');
+    remix.addEventListener('toggle', () => {
+      if (!remix.open) remix.querySelector('audio').pause();
+    });
+  </script>
 </body>
 </html>
