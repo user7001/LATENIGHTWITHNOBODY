@@ -34,19 +34,43 @@ article .production-inquiry {
   letter-spacing: inherit;
   text-decoration: underline;
 }
-</style><link rel="icon" type="image/png" href="favicon.png"></head><body><video class="backdrop" muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="LNWN%20WEBSITE%20BG%20VIDEO%20v1.mp4" type="video/mp4"></video><div class="veil"></div><main><article><h1>COOPER’S STORY</h1><p>Almost every night, 28-year-old Cooper Calhoun hosts a late-night talk show from his Los Angeles apartment for a massive audience of 11 people.</p><p>When he sneaks into an industry mixer as one of the servers, he encounters an intrigued Hollywood producer who reluctantly gives him an opportunity that could make his lifelong dream his actual life.</p><p>He quickly becomes even more consumed with the endless pursuit of becoming somebody. It begins to rapidly shred the most important relationships in his life to pieces. And he can’t stop himself.</p><p>LATE NIGHT WITH NOBODY is a film about ambition, friendship, the pursuit of significance and achievement, and the precious people we lose sight of, all for “the dream”.</p>
+
+.video-play {
+  margin-top: 12px;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  background: #05090c;
+  color: inherit;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+</style><link rel="icon" type="image/png" href="favicon.png"></head><body><video class="backdrop" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video><div class="veil"></div><main><article><h1>COOPER’S STORY</h1><p>Almost every night, 28-year-old Cooper Calhoun hosts a late-night talk show from his Los Angeles apartment for a massive audience of 11 people.</p><p>When he sneaks into an industry mixer as one of the servers, he encounters an intrigued Hollywood producer who reluctantly gives him an opportunity that could make his lifelong dream his actual life.</p><p>He quickly becomes even more consumed with the endless pursuit of becoming somebody. It begins to rapidly shred the most important relationships in his life to pieces. And he can’t stop himself.</p><p>LATE NIGHT WITH NOBODY is a film about ambition, friendship, the pursuit of significance and achievement, and the precious people we lose sight of, all for “the dream”.</p>
 <p class="production-inquiry">OBVIOUSLY PICTURES IS CURRENTLY SEEKING A DEAL WITH A STUDIO/NETWORK FOR THE PRODUCTION AND DISTRIBUTION OF A LIMITED SERIES OR FEATURE LENGTH FILM. CONTACT <a href="mailto:itsisaaclee@gmail.com">HERE</a>.</p>
 </article>
+<button class="video-play" type="button" hidden>PLAY BACKGROUND VIDEO</button>
 <div class="film-listings" role="group" aria-label="Film listings">
   <a class="listing-link" href="https://www.imdb.com/title/tt42186218/reference/"><img src="logos/imdb.webp" alt="IMDb"></a>
   <a class="listing-link" href="https://letterboxd.com/film/late-night-with-nobody/"><img src="logos/letterboxd.webp" alt="Letterboxd"></a>
 </div>
 <nav><a href="./">BACK</a></nav></main><script>
 const video = document.querySelector('.backdrop');
+const playButton = document.querySelector('.video-play');
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const play = () => video.play().catch(() => {});
-  video.addEventListener('canplay', play, { once: true });
-  document.addEventListener('pointerdown', play, { once: true });
+  const mobile = matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+  video.defaultMuted = true;
+  video.muted = true;
+
+  const play = () => video.play().catch(() => {
+    playButton.hidden = false;
+  });
+  video.addEventListener('playing', () => {
+    playButton.hidden = true;
+  });
+  playButton.addEventListener('click', play);
+
+  video.src = mobile ? 'story-mobile.mp4' : 'LNWN%20WEBSITE%20BG%20VIDEO%20v1.mp4';
   play();
 }
 </script></body></html>
