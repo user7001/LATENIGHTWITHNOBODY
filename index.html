@@ -180,29 +180,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   font: 400 10px/1.4 "IBM Plex Mono", monospace;
   letter-spacing: .16em;
 }
-.opening-mark { display: grid; justify-items: center; gap: 10px; }
-.opening-dial { position: relative; width: 58px; height: 58px; display: grid; place-items: center; }
-.opening-dial i { position: absolute; inset: 0; border: 1px solid #233239; border-top-color: #04ccea; border-radius: 50%; animation: opening-spin 1.6s linear infinite; }
-.opening-dial i:nth-child(2) { inset: 6px; border-top-color: #e6f8fa; animation-duration: 1.35s; animation-direction: reverse; }
-.opening-dial i:nth-child(3) { inset: 12px; border-top-color: #04ccea; animation-duration: 1s; }
-.opening-digit { letter-spacing: 0; font-variant-numeric: tabular-nums; }
-@keyframes opening-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .opening-dial i { animation: none; } }
+#opening-screen video { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+#opening-screen { grid-template-rows: minmax(0, 1fr); }
+#intro-control {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  background: #000b;
+  border: 0;
+  color: white;
+  padding: 14px;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
 #opening-screen::backdrop { background: black; }
 html:has(#opening-screen[open]) { overflow: hidden; }
-</style><link rel="icon" type="image/png" href="favicon.png"></head><body><dialog id="opening-screen" aria-label="Loading"><div class="opening-mark" aria-hidden="true">
-  <div class="opening-dial"><i></i><i></i><i></i><span class="opening-digit">3</span></div>
-  <span>LOADING</span>
-</div></dialog>
+</style><link rel="icon" type="image/png" href="favicon.png"></head><body><dialog id="opening-screen" aria-label="Late Night with Nobody intro">
+  <video playsinline preload="auto" src="LNWN%20WEBSITE%20ENTRY%20V1.mp4"></video>
+  <button id="intro-control" type="button" hidden>SOUND ON</button>
+</dialog>
 <script>
 {
-  const screen = document.getElementById('opening-screen');
-  if (typeof screen.showModal === 'function') {
-    screen.showModal();
-    const digit = screen.querySelector('.opening-digit');
-    setTimeout(() => { digit.textContent = '2'; }, 1000);
-    setTimeout(() => { digit.textContent = '1'; }, 2000);
-    setTimeout(() => screen.close(), 3000);
+  const intro = document.getElementById('opening-screen');
+  const video = intro.querySelector('video');
+  const control = document.getElementById('intro-control');
+  if (intro.showModal && !video.error) {
+    intro.showModal();
+    video.onended = video.onerror = () => intro.close();
+    intro.onclose = () => video.pause();
+    video.onplaying = () => {
+      control.textContent = 'SOUND ON';
+      control.hidden = !video.muted;
+    };
+    video.onpause = () => {
+      if (intro.open && !video.ended) {
+        control.hidden = false;
+        control.textContent = 'PLAY';
+      }
+    };
+    control.onclick = () => {
+      video.muted = false;
+      control.hidden = true;
+      video.play().catch(() => intro.close());
+    };
+    video.play().catch(async () => {
+      if (!intro.open) return;
+      video.muted = true;
+      try {
+        await video.play();
+      } catch {
+        control.textContent = 'PLAY';
+        control.hidden = false;
+      }
+    });
   }
 }
 </script><nav class="stills-nav" aria-label="Film information">
