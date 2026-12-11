@@ -31,9 +31,42 @@
     button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
     button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     audio { display: block; width: min(100%, 320px); margin: 18px auto 8px; }
+    #intro[open] {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: #000;
+    }
+    #intro::backdrop { background: #000; }
+    #intro video { display: block; width: min(100%, 480px); height: auto; }
   </style>
 </head>
 <body>
+  <dialog id="intro" aria-label="Loading director’s note"><video muted playsinline aria-hidden="true"></video></dialog>
+  <script>
+    {
+      const intro = document.getElementById('intro');
+      if (intro.showModal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const video = intro.querySelector('video');
+        intro.showModal();
+        const timer = setTimeout(() => intro.close(), 3000);
+        intro.addEventListener('close', () => {
+          clearTimeout(timer);
+          video.pause();
+        }, { once: true });
+        video.src = 'vecteezy_animation-loading-circle-icon-loading-gif-loading-screen_8202355.mp4';
+        video.play().catch(() => { if (intro.open) intro.close(); });
+      }
+    }
+  </script>
   <main>
     <img src="launch-notification.webp" width="400" height="343" alt="A close-up portrait">
     <p>A NOTE FROM THE DIRECTOR: HEY . FOR KICKS U CAN STREAM OR DOWNLOAD MY LIL EPIC REMIX OF KANYES BOUND 2 FROM TRAILER #1.. CLICK <button type="button" aria-controls="remix-player" aria-expanded="false">HERE</button> ! :)</p>
