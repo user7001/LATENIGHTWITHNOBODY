@@ -5,7 +5,13 @@
 @media (hover: hover) {
   .stills-nav a:hover { color: #00d3ff; }
 }
-.stills-nav a:focus-visible{outline:2px solid #00ccee}.stills-nav{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:32px 16px 8px;text-align:center}/* Keep the timer within the artwork rather than across its bottom edge. */
+.stills-nav a:focus-visible{outline:2px solid #00ccee}.stills-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  place-items: center;
+  padding: 32px 0 8px;
+  text-align: center;
+}/* Keep the timer within the artwork rather than across its bottom edge. */
 main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:76%}
 @media(max-width:767px) and (orientation:portrait){main{height:auto;min-height:0;overflow:visible;padding-bottom:0}.poster{position:relative;inset:auto;width:100%;height:auto;object-fit:initial}.player{top:17%;left:5%;width:90%}.clock{top:auto;bottom:2%;left:8%;width:84%}.clock b{font-size:clamp(18px,5vw,27px)}.clock span{font-size:clamp(7px,1.9vw,10px)}}/* Keep countdown in its own space below the artwork and credits. */main{background:linear-gradient(to bottom,#05090c,#05090c)}.clock{position:relative;top:auto;bottom:auto;left:auto;width:76%;margin:0 auto;padding:22px 0 12px}@media(max-width:767px) and (orientation:portrait){.clock{position:relative;top:auto;bottom:auto;left:auto;width:84%;margin:0 auto;padding:16px 0 8px}}.player{top:15%}.player a{font-size:clamp(6.82px,.7872cqw,11.55px)}@media(max-width:767px) and (orientation:portrait){.player{top:15%}.player a{font-size:clamp(7.35px,1.99424vw,10.5px)}}.player{z-index:3;grid-template-rows:minmax(0,1fr)}.player iframe{display:block;min-height:0}.player.playing{overflow:visible}.trailer-fallback{display:block!important;height:auto!important;font-size:10px!important;letter-spacing:.12em!important;padding:8px 0;background:#05090c!important}
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
@@ -47,6 +53,9 @@ main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:7
   text-wrap: balance;
   text-decoration: none;
 }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .launch-alert-link { font-size: clamp(1.625rem, 2.35vw, 2rem); }
+}
 .launch-alert-link:hover,
 .launch-alert-link:focus-visible {
   color: #09d5fe;
@@ -54,12 +63,12 @@ main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:7
 }
 @media (max-width: 767px) {
   .stills-nav {
-    gap: 4px clamp(4px, 1.5vw, 10px);
     padding: max(24px, env(safe-area-inset-top)) 6px 8px;
   }
   .stills-nav a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 44px;
     padding-inline: 4px;
     font-size: .875rem;
