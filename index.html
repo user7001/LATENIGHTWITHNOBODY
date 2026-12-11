@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LATE NIGHT WITH NOBODY</title><style>*{box-sizing:border-box}html{background:#05090c;color-scheme:dark}body{margin:0;color:#effffb;font-family:Arial,Helvetica,sans-serif}main{position:relative;width:65%;margin:auto;padding-bottom:10%;container-type:inline-size;text-align:center}.poster{display:block;width:100%;height:auto}.player{position:absolute;left:13%;width:74%;top:20%;aspect-ratio:16/9;display:grid;place-items:center}.player a{display:grid;place-items:center;width:100%;height:100%;color:white;text-decoration:none;font-size:clamp(8.32px,.96cqw,14.08px);letter-spacing:.4em;font-weight:400;text-shadow:none;cursor:pointer}.player a:focus-visible{outline:2px solid #00ccee}.player.playing{background:#000;overflow:hidden}.player iframe{width:100%;height:100%;border:0}.clock{position:absolute;top:96%;left:12%;width:76%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1%;text-shadow:none}.clock span{font-size:clamp(6.4px,1.28cqw,11.2px);letter-spacing:.08em;color:#effffb}.clock b{display:block;font-size:clamp(18.4px,4.8cqw,40.8px);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.015em;margin-bottom:.25em}
 *{text-shadow:none!important}@media (max-width:767px) and (orientation:portrait){body{overflow-x:hidden}main{width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden;padding-bottom:0}.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}.player{left:5%;width:90%;top:calc(50% - 29svh);aspect-ratio:16/9}.player a{font-size:clamp(8.96px,2.432vw,12.8px)}.clock{top:auto;bottom:3%;left:8%;width:84%}.clock b{font-size:clamp(22px,6vw,32px)}.clock span{font-size:clamp(8px,2.4vw,12px)}} .stills-nav a{display:inline-block;padding:4.7px 8.5px;color:#fff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:500;letter-spacing:.05em}
-.stills-nav a:focus-visible { color: #00d3ff; }
+.stills-nav a:focus-visible,
+.stills-nav a:active,
+.stills-nav a.is-tapped { color: #00d3ff; }
 @media (hover: hover) {
   .stills-nav a:hover { color: #00d3ff; }
 }
@@ -301,6 +303,26 @@ html:has(#opening-screen[open]) { overflow: hidden; }
   <span id="signup-instructions" hidden>Send the prefilled email to request a launch alert.</span>
 </div>
 <script>
+const topNav = document.querySelector('.stills-nav');
+let tapTimer;
+function clearNavTap() {
+  clearTimeout(tapTimer);
+  topNav.querySelector('.is-tapped')?.classList.remove('is-tapped');
+}
+topNav.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.detail === 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const touchTap = event.pointerType ? event.pointerType === 'touch' :
+    matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (!touchTap) return;
+  event.preventDefault();
+  clearNavTap();
+  link.classList.add('is-tapped');
+  tapTimer = setTimeout(() => location.assign(link.href), 160);
+});
+window.addEventListener('pagehide', clearNavTap);
+
 document.getElementById('play').addEventListener('click', function(event) {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
