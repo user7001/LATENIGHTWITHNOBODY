@@ -181,7 +181,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   letter-spacing: .16em;
 }
 #opening-screen video { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
-#opening-screen { grid-template-rows: minmax(0, 1fr); }
+#opening-screen { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+@media (orientation: portrait) and (max-width: 767px), (orientation: portrait) and (pointer: coarse) {
+  #opening-screen video { object-fit: cover; }
+}
 #intro-control {
   position: absolute;
   inset: 0;
@@ -198,7 +201,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #opening-screen::backdrop { background: black; }
 html:has(#opening-screen[open]) { overflow: hidden; }
 </style><link rel="icon" type="image/png" href="favicon.png"></head><body><dialog id="opening-screen" aria-label="Late Night with Nobody intro">
-  <video playsinline preload="auto" src="LNWN%20WEBSITE%20ENTRY%20V1.mp4"></video>
+  <video playsinline preload="auto">
+    <source media="(orientation: portrait) and (max-width: 767px), (orientation: portrait) and (pointer: coarse)" src="LNWN%20WEBSITE%20ENTRY%20V3.mp4" type="video/mp4">
+    <source src="LNWN%20WEBSITE%20ENTRY%20V1.mp4" type="video/mp4">
+  </video>
   <button id="intro-control" type="button" hidden>TAP TO PLAY</button>
 </dialog>
 <script>
