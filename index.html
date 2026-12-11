@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LATE NIGHT WITH NOBODY</title><style>*{box-sizing:border-box}html{background:#05090c;color-scheme:dark}body{margin:0;color:#effffb;font-family:Arial,Helvetica,sans-serif}main{position:relative;width:65%;margin:auto;padding-bottom:10%;container-type:inline-size;text-align:center}.poster{display:block;width:100%;height:auto}.player{position:absolute;left:13%;width:74%;top:20%;aspect-ratio:16/9;display:grid;place-items:center}.player a{display:grid;place-items:center;width:100%;height:100%;color:white;text-decoration:none;font-size:clamp(8.32px,.96cqw,14.08px);letter-spacing:.4em;font-weight:400;text-shadow:none;cursor:pointer}.player a:focus-visible{outline:2px solid #00ccee}.player.playing{background:#000;overflow:hidden}.player iframe{width:100%;height:100%;border:0}.clock{position:absolute;top:96%;left:12%;width:76%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1%;text-shadow:none}.clock span{font-size:clamp(6.4px,1.28cqw,11.2px);letter-spacing:.08em;color:#effffb}.clock b{display:block;font-size:clamp(18.4px,4.8cqw,40.8px);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.015em;margin-bottom:.25em}
-*{text-shadow:none!important}@media (max-width:767px) and (orientation:portrait){body{overflow-x:hidden}main{width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden;padding-bottom:0}.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}.player{left:5%;width:90%;top:calc(50% - 29svh);aspect-ratio:16/9}.player a{font-size:clamp(8.96px,2.432vw,12.8px)}.clock{top:auto;bottom:3%;left:8%;width:84%}.clock b{font-size:clamp(22px,6vw,32px)}.clock span{font-size:clamp(8px,2.4vw,12px)}} .stills-nav a{display:inline-block;padding:4.7px 8.5px;color:#effffb;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:9.45px;font-weight:500;letter-spacing:.05em}.stills-nav a:focus-visible{outline:2px solid #00ccee}.stills-nav{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;text-align:center}/* Keep the timer within the artwork rather than across its bottom edge. */
+*{text-shadow:none!important}@media (max-width:767px) and (orientation:portrait){body{overflow-x:hidden}main{width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden;padding-bottom:0}.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}.player{left:5%;width:90%;top:calc(50% - 29svh);aspect-ratio:16/9}.player a{font-size:clamp(8.96px,2.432vw,12.8px)}.clock{top:auto;bottom:3%;left:8%;width:84%}.clock b{font-size:clamp(22px,6vw,32px)}.clock span{font-size:clamp(8px,2.4vw,12px)}} .stills-nav a{display:inline-block;padding:4.7px 8.5px;color:#00d3ff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:9.45px;font-weight:500;letter-spacing:.05em}.stills-nav a:focus-visible{outline:2px solid #00ccee}.stills-nav{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;text-align:center}/* Keep the timer within the artwork rather than across its bottom edge. */
 main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:76%}
 @media(max-width:767px) and (orientation:portrait){main{height:auto;min-height:0;overflow:visible;padding-bottom:0}.poster{position:relative;inset:auto;width:100%;height:auto;object-fit:initial}.player{top:17%;left:5%;width:90%}.clock{top:auto;bottom:2%;left:8%;width:84%}.clock b{font-size:clamp(18px,5vw,27px)}.clock span{font-size:clamp(7px,1.9vw,10px)}}/* Keep countdown in its own space below the artwork and credits. */main{background:linear-gradient(to bottom,#05090c,#05090c)}.clock{position:relative;top:auto;bottom:auto;left:auto;width:76%;margin:0 auto;padding:22px 0 12px}@media(max-width:767px) and (orientation:portrait){.clock{position:relative;top:auto;bottom:auto;left:auto;width:84%;margin:0 auto;padding:16px 0 8px}}.player{top:15%}.player a{font-size:clamp(6.82px,.7872cqw,11.55px)}@media(max-width:767px) and (orientation:portrait){.player{top:15%}.player a{font-size:clamp(7.35px,1.99424vw,10.5px)}}.player{z-index:3;grid-template-rows:minmax(0,1fr)}.player iframe{display:block;min-height:0}.player.playing{overflow:visible}.trailer-fallback{display:block!important;height:auto!important;font-size:10px!important;letter-spacing:.12em!important;padding:8px 0;background:#05090c!important}
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
@@ -215,12 +215,37 @@ html:has(#opening-screen[open]) { overflow: hidden; }
   .reveal-home .clock { --fade-delay: 1300ms; }
   .reveal-home .launch-alert { --fade-delay: 1800ms; }
 }
+#intro-skip, .trailer-close {
+  position: absolute;
+  z-index: 1;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  color: white;
+  cursor: pointer;
+}
+#intro-skip {
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  font: 400 9px "IBM Plex Mono", monospace;
+  letter-spacing: .14em;
+}
+#intro-skip span { background: #0009; padding: 3px 5px; }
+.trailer-close {
+  right: 0;
+  top: 0;
+  background: #000b;
+  font: 22px/1 Arial, sans-serif;
+}
 </style><link rel="icon" type="image/png" href="favicon.png"></head><body><dialog id="opening-screen" aria-label="Late Night with Nobody intro">
   <video playsinline preload="auto">
     <source media="(orientation: portrait) and (max-width: 767px), (orientation: portrait) and (pointer: coarse)" src="LNWN%20WEBSITE%20ENTRY%20V3.mp4" type="video/mp4">
     <source src="LNWN%20WEBSITE%20ENTRY%20V1.mp4" type="video/mp4">
   </video>
   <button id="intro-control" type="button" hidden>TAP HERE</button>
+  <button id="intro-skip" type="button" aria-label="Skip intro"><span>SKIP</span></button>
 </dialog>
 <script>
 {
@@ -229,10 +254,12 @@ html:has(#opening-screen[open]) { overflow: hidden; }
   const control = document.getElementById('intro-control');
   if (intro.showModal && !video.error) {
     intro.showModal();
-    video.onended = () => {
+    function enterHomepage() {
       document.body.classList.add('reveal-home');
       intro.close();
-    };
+    }
+    video.onended = enterHomepage;
+    document.getElementById('intro-skip').onclick = enterHomepage;
     video.onerror = () => intro.close();
     intro.onclose = () => video.pause();
     video.onplaying = () => { control.hidden = true; };
@@ -268,9 +295,22 @@ document.getElementById('play').addEventListener('click', function(event) {
   player.allowFullscreen = true;
   player.referrerPolicy = 'strict-origin-when-cross-origin';
   player.src = 'https://www.youtube.com/embed/FxQPURUGOTE?autoplay=1&playsinline=1&rel=0&origin=https%3A%2F%2Fuser7001.github.io';
-  this.parentElement.classList.add('playing');
+  const container = this.parentElement;
+  container.classList.add('playing');
   this.replaceWith(player);
-  const fallback=document.createElement('a');fallback.href='https://youtu.be/FxQPURUGOTE?si=SnkRRKnLqYgiZMPL';fallback.target='_blank';fallback.rel='noopener';fallback.className='trailer-fallback';fallback.textContent='WATCH ON YOUTUBE';player.parentElement.appendChild(fallback);player.focus();
+  const fallback=document.createElement('a');fallback.href='https://youtu.be/FxQPURUGOTE?si=SnkRRKnLqYgiZMPL';fallback.target='_blank';fallback.rel='noopener';fallback.className='trailer-fallback';fallback.textContent='WATCH ON YOUTUBE';container.appendChild(fallback);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'trailer-close';
+  close.setAttribute('aria-label', 'Close trailer');
+  close.textContent = '×';
+  close.onclick = () => {
+    container.replaceChildren(this);
+    container.classList.remove('playing');
+    this.focus();
+  };
+  container.appendChild(close);
+  close.focus();
 });
 const release = Date.parse('2027-02-07T00:00:00-05:00');
 const fields = document.querySelectorAll('.clock b');
