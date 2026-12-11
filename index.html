@@ -34,15 +34,17 @@ main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:7
 
 .launch-alert {
   width: 100%;
-  padding: 4px 20px 24px;
+  padding: 32px 16px 28px;
   text-align: center;
 }
 .launch-alert-link {
   display: inline-block;
   padding: 5px 0;
   color: #effffb;
-  font: 400 8px/1.8 Arial, Helvetica, sans-serif;
-  letter-spacing: .26em;
+  font: 400 clamp(.6875rem, 2.9vw, .875rem)/1.55 Arial, Helvetica, sans-serif;
+  letter-spacing: .055em;
+  max-width: min(100%, 39em);
+  text-wrap: balance;
   text-decoration: none;
 }
 .launch-alert-link:hover,
@@ -63,10 +65,7 @@ main{padding-bottom:0}.player{top:17%}.clock{top:auto;bottom:2%;left:12%;width:7
     font-size: .875rem;
   }
   .launch-alert {
-    padding: 10px 16px 0;
-  }
-  .launch-alert-link {
-    letter-spacing: .18em;
+    padding: 26px 12px 24px;
   }
 }
 
