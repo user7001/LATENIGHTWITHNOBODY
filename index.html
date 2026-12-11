@@ -200,12 +200,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 #opening-screen::backdrop { background: black; }
 html:has(#opening-screen[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes home-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .reveal-home :is(.poster, .player, .stills-nav a, .clock, .launch-alert) {
+    animation: home-fade-in 1000ms ease-out var(--fade-delay, 0ms) backwards;
+  }
+  .reveal-home .player { --fade-delay: 400ms; }
+  .reveal-home .stills-nav a:nth-child(1) { --fade-delay: 700ms; }
+  .reveal-home .stills-nav a:nth-child(2) { --fade-delay: 850ms; }
+  .reveal-home .stills-nav a:nth-child(3) { --fade-delay: 1000ms; }
+  .reveal-home .clock { --fade-delay: 1300ms; }
+  .reveal-home .launch-alert { --fade-delay: 1800ms; }
+}
 </style><link rel="icon" type="image/png" href="favicon.png"></head><body><dialog id="opening-screen" aria-label="Late Night with Nobody intro">
   <video playsinline preload="auto">
     <source media="(orientation: portrait) and (max-width: 767px), (orientation: portrait) and (pointer: coarse)" src="LNWN%20WEBSITE%20ENTRY%20V3.mp4" type="video/mp4">
     <source src="LNWN%20WEBSITE%20ENTRY%20V1.mp4" type="video/mp4">
   </video>
-  <button id="intro-control" type="button" hidden>TAP TO PLAY</button>
+  <button id="intro-control" type="button" hidden>TAP HERE</button>
 </dialog>
 <script>
 {
@@ -214,7 +229,11 @@ html:has(#opening-screen[open]) { overflow: hidden; }
   const control = document.getElementById('intro-control');
   if (intro.showModal && !video.error) {
     intro.showModal();
-    video.onended = video.onerror = () => intro.close();
+    video.onended = () => {
+      document.body.classList.add('reveal-home');
+      intro.close();
+    };
+    video.onerror = () => intro.close();
     intro.onclose = () => video.pause();
     video.onplaying = () => { control.hidden = true; };
     video.onpause = () => {
