@@ -184,7 +184,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #opening-screen { grid-template-rows: minmax(0, 1fr); }
 #intro-control {
   position: absolute;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: #000b;
   border: 0;
   color: white;
@@ -197,7 +199,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 html:has(#opening-screen[open]) { overflow: hidden; }
 </style><link rel="icon" type="image/png" href="favicon.png"></head><body><dialog id="opening-screen" aria-label="Late Night with Nobody intro">
   <video playsinline preload="auto" src="LNWN%20WEBSITE%20ENTRY%20V1.mp4"></video>
-  <button id="intro-control" type="button" hidden>SOUND ON</button>
+  <button id="intro-control" type="button" hidden>TAP TO PLAY</button>
 </dialog>
 <script>
 {
@@ -208,31 +210,18 @@ html:has(#opening-screen[open]) { overflow: hidden; }
     intro.showModal();
     video.onended = video.onerror = () => intro.close();
     intro.onclose = () => video.pause();
-    video.onplaying = () => {
-      control.textContent = 'SOUND ON';
-      control.hidden = !video.muted;
-    };
+    video.onplaying = () => { control.hidden = true; };
     video.onpause = () => {
-      if (intro.open && !video.ended) {
-        control.hidden = false;
-        control.textContent = 'PLAY';
-      }
+      if (intro.open && !video.ended) control.hidden = false;
     };
-    control.onclick = () => {
+    function playIntro() {
       video.muted = false;
-      control.hidden = true;
-      video.play().catch(() => intro.close());
-    };
-    video.play().catch(async () => {
-      if (!intro.open) return;
-      video.muted = true;
-      try {
-        await video.play();
-      } catch {
-        control.textContent = 'PLAY';
-        control.hidden = false;
-      }
-    });
+      video.play().catch(() => {
+        if (intro.open && !video.error) control.hidden = false;
+      });
+    }
+    control.onclick = playIntro;
+    playIntro();
   }
 }
 </script><nav class="stills-nav" aria-label="Film information">
