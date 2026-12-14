@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url><loc>https://www.latenightwithnobody.com/</loc></url>
+<url><loc>https://www.latenightwithnobody.com/story.html</loc></url>
+<url><loc>https://www.latenightwithnobody.com/cast-and-crew.html</loc></url>
+<url><loc>https://www.latenightwithnobody.com/teaser-2.html</loc>
+<video:video>
+<video:thumbnail_loc>https://i.ytimg.com/vi/lK-WM6hLvLs/maxresdefault.jpg</video:thumbnail_loc>
+<video:title>LATE NIGHT WITH NOBODY (2027) - OFFICIAL TEASER #2</video:title>
+<video:description>Seth Zane plays Cooper Calhoun, an aspiring talk show host whose pursuit of the spotlight costs him everything. Watch the second teaser for Isaac Lee’s indie drama short film.</video:description>
+<video:player_loc>https://www.youtube.com/embed/lK-WM6hLvLs</video:player_loc>
+<video:duration>60</video:duration>
+<video:publication_date>2026-08-20T09:24:10-07:00</video:publication_date>
+</video:video></url>
+</urlset>
